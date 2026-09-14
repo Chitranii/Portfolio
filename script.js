@@ -15,25 +15,51 @@ window.addEventListener('resize', () => {
     }, 150);
 });
 
-const particles = Array.from({ length: 80 }, () => ({
+const particles = Array.from({ length: 100 }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
-    r: Math.random() * 2 + 0.5,
-    dx: (Math.random() - 0.5) * 0.4,
-    dy: (Math.random() - 0.5) * 0.4,
-    alpha: Math.random() * 0.5 + 0.1
+    r: Math.random() * 2.2 + 0.4,
+    dx: (Math.random() - 0.5) * 0.5,
+    dy: (Math.random() - 0.5) * 0.5,
+    alpha: Math.random() * 0.5 + 0.1,
+    pulse: Math.random() * Math.PI * 2
 }));
 
 let animId;
 function drawParticles() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const isLight = document.body.classList.contains('light');
+    const t = Date.now() * 0.001;
+
+    // Draw connections
+    for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+                const lineAlpha = (1 - dist / 120) * 0.12;
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.strokeStyle = isLight
+                    ? `rgba(124,58,237,${lineAlpha})`
+                    : `rgba(170,107,228,${lineAlpha})`;
+                ctx.lineWidth = 0.6;
+                ctx.stroke();
+            }
+        }
+    }
+
     particles.forEach(p => {
+        p.pulse += 0.02;
+        const pulsedAlpha = p.alpha * (0.7 + 0.3 * Math.sin(p.pulse));
+        const pulsedR = p.r * (0.9 + 0.1 * Math.sin(p.pulse));
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, pulsedR, 0, Math.PI * 2);
         ctx.fillStyle = isLight
-            ? `rgba(124,58,237,${p.alpha})`
-            : `rgba(170,107,228,${p.alpha})`;
+            ? `rgba(124,58,237,${pulsedAlpha})`
+            : `rgba(170,107,228,${pulsedAlpha})`;
         ctx.fill();
         p.x += p.dx;
         p.y += p.dy;
@@ -65,9 +91,42 @@ document.addEventListener('mousemove', e => {
     }, 80);
 });
 
-document.querySelectorAll('a, button, .skill, .card').forEach(el => {
-    el.addEventListener('mouseenter', () => follower.style.transform = 'translate(-50%, -50%) scale(1.6)');
-    el.addEventListener('mouseleave', () => follower.style.transform = 'translate(-50%, -50%) scale(1)');
+document.querySelectorAll('a, button, .skill, .card, .exp-card, .cert-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+        follower.style.transform = 'translate(-50%, -50%) scale(1.8)';
+        follower.style.borderColor = 'rgba(170,107,228,0.9)';
+        follower.style.background = 'rgba(170,107,228,0.06)';
+    });
+    el.addEventListener('mouseleave', () => {
+        follower.style.transform = 'translate(-50%, -50%) scale(1)';
+        follower.style.borderColor = 'rgba(170,107,228,0.6)';
+        follower.style.background = 'transparent';
+    });
+});
+
+// Click burst
+document.addEventListener('click', e => {
+    for (let i = 0; i < 8; i++) {
+        const spark = document.createElement('div');
+        spark.style.cssText = `
+            position:fixed; pointer-events:none; z-index:9999;
+            width:6px; height:6px; border-radius:50%;
+            background:rgba(170,107,228,0.9);
+            left:${e.clientX}px; top:${e.clientY}px;
+            transform:translate(-50%,-50%);
+            transition: all 0.5s ease-out;
+        `;
+        document.body.appendChild(spark);
+        const angle = (i / 8) * Math.PI * 2;
+        const dist = 40 + Math.random() * 30;
+        requestAnimationFrame(() => {
+            spark.style.left = (e.clientX + Math.cos(angle) * dist) + 'px';
+            spark.style.top  = (e.clientY + Math.sin(angle) * dist) + 'px';
+            spark.style.opacity = '0';
+            spark.style.transform = 'translate(-50%,-50%) scale(0)';
+        });
+        setTimeout(() => spark.remove(), 500);
+    }
 });
 
 
@@ -103,7 +162,7 @@ document.querySelectorAll('.btn').forEach(btn => {
 
 // ================= 3D TILT EFFECT =================
 
-document.querySelectorAll('.card, .stat-card').forEach(card => {
+document.querySelectorAll('.card, .stat-card, .exp-card, .cert-card').forEach(card => {
     card.addEventListener('mousemove', e => {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
@@ -112,11 +171,57 @@ document.querySelectorAll('.card, .stat-card').forEach(card => {
         const cy = rect.height / 2;
         const rotateX = ((y - cy) / cy) * -8;
         const rotateY = ((x - cx) / cx) * 8;
-        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px) scale(1.01)`;
     });
     card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0)';
+        card.style.transform = 'perspective(900px) rotateX(0) rotateY(0) translateY(0) scale(1)';
     });
+});
+
+
+// ================= EXP CARD STAGGER ENTRANCE =================
+
+const expCards = document.querySelectorAll('.exp-card');
+const expObserver = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0) scale(1)';
+            }, i * 120);
+            expObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
+
+expCards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(40px) scale(0.97)';
+    card.style.transition = 'opacity 0.6s ease, transform 0.6s cubic-bezier(0.34,1.56,0.64,1)';
+    expObserver.observe(card);
+});
+
+
+// ================= CERT CARD STAGGER ENTRANCE =================
+
+const certCards = document.querySelectorAll('.cert-card');
+const certObserver = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0) scale(1)';
+            }, i * 100);
+            certObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+certCards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(35px) scale(0.97)';
+    card.style.transition = 'opacity 0.55s ease, transform 0.55s cubic-bezier(0.34,1.56,0.64,1)';
+    certObserver.observe(card);
 });
 
 

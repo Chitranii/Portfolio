@@ -1251,7 +1251,7 @@ body, body * {
     padding: 32px;
     position: relative;
     overflow: hidden;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s ease;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
 }
@@ -1272,6 +1272,12 @@ body, body * {
     border-radius: 50%;
     opacity: 0.08;
     pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.exp-card:hover::after {
+    opacity: 0.22;
+    transform: scale(1.25);
 }
 
 .exp-card:hover {
@@ -1407,3 +1413,228 @@ body.light .exp-date {
     border-color: rgba(0,0,0,0.08);
 }
 body.light .exp-info h3 { color: var(--text); }
+
+/* ================= EXP CARD 4 ================= */
+
+@keyframes card4Pulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(52,211,153,0.15), 0 0 0px rgba(52,211,153,0); border-color: rgba(52,211,153,0.3); }
+    50%       { box-shadow: 0 8px 40px rgba(52,211,153,0.35), 0 0 30px rgba(52,211,153,0.18); border-color: rgba(52,211,153,0.6); }
+}
+
+@keyframes card4OrbPulse {
+    0%, 100% { opacity: 0.08; transform: scale(1); }
+    50%       { opacity: 0.2; transform: scale(1.2); }
+}
+
+.exp-card-4 {
+    background: linear-gradient(145deg, rgba(52,211,153,0.12), rgba(108,99,255,0.08));
+    border: 1px solid rgba(52,211,153,0.3);
+    box-shadow: 0 8px 32px rgba(52,211,153,0.15);
+    animation: card4Pulse 3s ease-in-out infinite;
+}
+.exp-card-4::before { background: linear-gradient(to right, #34d399, #6c63ff); }
+.exp-card-4::after  { background: #34d399; animation: card4OrbPulse 3s ease-in-out infinite; }
+.exp-card-4:hover   { box-shadow: 0 0 40px rgba(52,211,153,0.4), 0 20px 40px rgba(52,211,153,0.2); animation: none; }
+.exp-card-4:hover::after { animation: none; }
+
+body.light .exp-card-4 {
+    background: linear-gradient(145deg, rgba(16,185,129,0.08), rgba(79,70,229,0.05));
+    border-color: rgba(16,185,129,0.25);
+}
+
+/* ================= EXP CARD SHIMMER ================= */
+
+.exp-card .shimmer {
+    position: absolute;
+    top: 0; left: -100%;
+    width: 55%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.07), transparent);
+    transition: left 0.75s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.exp-card:hover .shimmer {
+    left: 160%;
+}
+
+/* ================= CERTIFICATIONS ================= */
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+}
+
+.cert-card {
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s ease;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.cert-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 20px 20px 0 0;
+    z-index: 1;
+}
+
+.cert-card::after {
+    content: "";
+    position: absolute;
+    bottom: -50px; right: -50px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    opacity: 0.08;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.cert-card:hover::after {
+    opacity: 0.2;
+    transform: scale(1.25);
+}
+
+.cert-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.cert-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.cert-platform {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.4px;
+}
+
+.cert-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.cert-date {
+    font-size: 0.8rem;
+    color: var(--subtext);
+    background: rgba(255,255,255,0.06);
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* --- Coddy: yellow/amber --- */
+.cert-coddy {
+    background: linear-gradient(145deg, rgba(251,191,36,0.12), rgba(108,99,255,0.07));
+    border: 1px solid rgba(251,191,36,0.3);
+    box-shadow: 0 8px 32px rgba(251,191,36,0.12);
+}
+.cert-coddy::before { background: linear-gradient(to right, #fbbf24, #6c63ff); }
+.cert-coddy::after  { background: #fbbf24; }
+.cert-coddy:hover   { box-shadow: 0 0 40px rgba(251,191,36,0.35), 0 20px 40px rgba(251,191,36,0.15); }
+.coddy-badge { background: rgba(251,191,36,0.18); color: #fbbf24; border: 1px solid rgba(251,191,36,0.35); }
+
+/* --- freeCodeCamp: green --- */
+.cert-fcc {
+    background: linear-gradient(145deg, rgba(52,211,153,0.11), rgba(108,99,255,0.07));
+    border: 1px solid rgba(52,211,153,0.28);
+    box-shadow: 0 8px 32px rgba(52,211,153,0.12);
+}
+.cert-fcc::before { background: linear-gradient(to right, #34d399, #6c63ff); }
+.cert-fcc::after  { background: #34d399; }
+.cert-fcc:hover   { box-shadow: 0 0 40px rgba(52,211,153,0.35), 0 20px 40px rgba(52,211,153,0.15); }
+.fcc-badge { background: rgba(52,211,153,0.15); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+
+/* --- IBM SkillsBuild: blue --- */
+.cert-ibm {
+    background: linear-gradient(145deg, rgba(96,165,250,0.11), rgba(108,99,255,0.07));
+    border: 1px solid rgba(96,165,250,0.28);
+    box-shadow: 0 8px 32px rgba(96,165,250,0.12);
+}
+.cert-ibm::before { background: linear-gradient(to right, #60a5fa, #6c63ff); }
+.cert-ibm::after  { background: #60a5fa; }
+.cert-ibm:hover   { box-shadow: 0 0 40px rgba(96,165,250,0.35), 0 20px 40px rgba(96,165,250,0.15); }
+.ibm-badge { background: rgba(96,165,250,0.15); color: #60a5fa; border: 1px solid rgba(96,165,250,0.3); }
+
+/* --- Simplilearn: orange --- */
+.cert-simplilearn {
+    background: linear-gradient(145deg, rgba(251,146,60,0.11), rgba(108,99,255,0.07));
+    border: 1px solid rgba(251,146,60,0.28);
+    box-shadow: 0 8px 32px rgba(251,146,60,0.12);
+}
+.cert-simplilearn::before { background: linear-gradient(to right, #fb923c, #6c63ff); }
+.cert-simplilearn::after  { background: #fb923c; }
+.cert-simplilearn:hover   { box-shadow: 0 0 40px rgba(251,146,60,0.35), 0 20px 40px rgba(251,146,60,0.15); }
+.simplilearn-badge { background: rgba(251,146,60,0.15); color: #fb923c; border: 1px solid rgba(251,146,60,0.3); }
+
+/* --- NPTEL: purple/indigo --- */
+.cert-nptel {
+    background: linear-gradient(145deg, rgba(167,139,250,0.12), rgba(108,99,255,0.08));
+    border: 1px solid rgba(167,139,250,0.3);
+    box-shadow: 0 8px 32px rgba(167,139,250,0.14);
+}
+.cert-nptel::before { background: linear-gradient(to right, #a78bfa, #6c63ff); }
+.cert-nptel::after  { background: #a78bfa; }
+.cert-nptel:hover   { box-shadow: 0 0 40px rgba(167,139,250,0.4), 0 20px 40px rgba(167,139,250,0.18); }
+.nptel-badge { background: rgba(167,139,250,0.15); color: #a78bfa; border: 1px solid rgba(167,139,250,0.3); }
+
+/* --- Light mode --- */
+body.light .cert-card h3 { color: var(--text); }
+body.light .cert-date { background: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.08); color: var(--subtext); }
+body.light .cert-coddy      { background: linear-gradient(145deg, rgba(251,191,36,0.08), rgba(79,70,229,0.04)); border-color: rgba(251,191,36,0.25); }
+body.light .cert-fcc        { background: linear-gradient(145deg, rgba(16,185,129,0.07), rgba(79,70,229,0.04)); border-color: rgba(16,185,129,0.22); }
+body.light .cert-ibm        { background: linear-gradient(145deg, rgba(59,130,246,0.07), rgba(79,70,229,0.04)); border-color: rgba(59,130,246,0.22); }
+body.light .cert-simplilearn{ background: linear-gradient(145deg, rgba(234,88,12,0.07),  rgba(79,70,229,0.04)); border-color: rgba(234,88,12,0.22); }
+body.light .cert-nptel      { background: linear-gradient(145deg, rgba(124,58,237,0.07), rgba(79,70,229,0.04)); border-color: rgba(124,58,237,0.22); }
+
+/* ================= CERT LINK BUTTON ================= */
+
+.cert-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+    padding: 5px 14px;
+    border: 1px solid rgba(170,107,228,0.35);
+    border-radius: 20px;
+    transition: 0.3s ease;
+    letter-spacing: 0.3px;
+}
+
+.cert-link:hover {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 0 14px rgba(170,107,228,0.4);
+    transform: translateY(-2px);
+}
+
+body.light .cert-link {
+    border-color: rgba(124,58,237,0.3);
+}
+
+body.light .cert-link:hover {
+    box-shadow: 0 0 14px rgba(124,58,237,0.3);
+}
