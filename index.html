@@ -12,9 +12,6 @@
 </head>
 <body>
 
-    <div class="cursor"></div>
-    <div class="cursor-follower"></div>
-    <canvas id="particles-canvas"></canvas>
     <div id="progress-bar"></div>
 
 <!-- NAVBAR -->
@@ -40,11 +37,10 @@
 
 <!-- HERO -->
 <section id="home" class="home">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-
     <div class="leftsection" data-aos="fade-right">
+        <div class="hero-badge">
+            <span class="pulse-dot"></span> Available for Opportunities &amp; Internships
+        </div>
         <p class="intro">Hello, I'm</p>
         <h1><span class="purple">Chitrani Deshpande</span></h1>
         <h2><span id="element"></span></h2>
@@ -52,9 +48,9 @@
             Fourth-year Electronics and Computer Science student passionate about development, responsive websites, and building modern web applications.
         </p>
         <div class="buttons">
-            <a href="Chitrani_Deshpande_Resume.pdf" target="_blank"><button class="btn">Resume</button></a>
-            <a href="https://github.com/chitranii" target="_blank" rel="noopener"><button class="btn">GitHub</button></a>
-            <a href="https://www.linkedin.com/in/chitrani-deshpande/" target="_blank" rel="noopener"><button class="btn">LinkedIn</button></a>
+            <a href="Chitrani_Deshpande_Resume.pdf" target="_blank" class="btn" download>Resume</a>
+            <a href="https://github.com/chitranii" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+            <a href="https://www.linkedin.com/in/chitrani-deshpande/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
         </div>
     </div>
 
@@ -286,109 +282,224 @@
 <!-- PROJECTS -->
 <section id="projects" class="section" data-aos="fade-up">
     <h1 class="section-title">Projects</h1>
-    <div class="projects-grid">
 
-        <div class="card project-card">
+    <!-- FILTER TABS -->
+    <div class="filter-tabs" role="tablist" aria-label="Project filters">
+        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true" aria-controls="projects-all">All</button>
+        <button class="filter-tab" data-filter="frontend" role="tab" aria-selected="false" aria-controls="projects-frontend">Frontend</button>
+        <button class="filter-tab" data-filter="fullstack" role="tab" aria-selected="false" aria-controls="projects-fullstack">Full Stack / AI</button>
+        <button class="filter-tab" data-filter="utility" role="tab" aria-selected="false" aria-controls="projects-utility">Utility & Games</button>
+    </div>
+
+    <div class="projects-grid" id="projects-grid">
+
+        <div class="card project-card" data-category="frontend" data-repo="chitranii/portfolio">
             <div class="project-top">
                 <h3>Portfolio Website</h3>
                 <span class="project-tag">Frontend</span>
             </div>
             <p>Personal responsive portfolio website built using HTML, CSS, and JavaScript with animations, responsive design, and interactive UI.</p>
             <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <div class="project-links">
-                <a href="https://github.com/chitranii/portfolio" target="_blank" rel="noopener">Code</a>
-                <a href="#" target="_blank" rel="noopener">Live</a>
+            <div class="project-footer">
+                <div class="repo-stats" id="stats-portfolio">
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> <span class="stars-count">-</span></span>
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A5 5 0 0 0 10 14.7V17a3 3 0 1 0 4 0v-2.3a5 5 0 0 0 4.8-4.81A3 3 0 0 0 21 7V5a3 3 0 0 0-3-3 3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A3 3 0 0 1 14 12.83V7a3 3 0 0 0-6 0v5.83a3 3 0 0 1-3.2-2.94A3 3 0 0 0 7 7V5a3 3 0 0 0-3-3z"/></svg> <span class="forks-count">-</span></span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/chitranii/portfolio" target="_blank" rel="noopener" class="project-link-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        Code
+                    </a>
+                    <a href="#" target="_blank" rel="noopener" class="project-link-btn live-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        Live
+                    </a>
+                </div>
             </div>
         </div>
 
-        <div class="card project-card">
+        <div class="card project-card" data-category="frontend" data-repo="Chitranii/PRODIGY_WD_02">
             <div class="project-top">
                 <h3>Stopwatch Web App</h3>
                 <span class="project-tag">JavaScript</span>
             </div>
             <p>Interactive stopwatch application with start, pause, and reset functionality built using JavaScript.</p>
             <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <div class="project-links">
-                <a href="https://github.com/Chitranii/PRODIGY_WD_02.git" target="_blank" rel="noopener">Code</a>
-                <a href="https://chitrani-stopwatch.netlify.app/" target="_blank" rel="noopener">Live</a>
+            <div class="project-footer">
+                <div class="repo-stats">
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> <span class="stars-count">-</span></span>
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A5 5 0 0 0 10 14.7V17a3 3 0 1 0 4 0v-2.3a5 5 0 0 0 4.8-4.81A3 3 0 0 0 21 7V5a3 3 0 0 0-3-3 3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A3 3 0 0 1 14 12.83V7a3 3 0 0 0-6 0v5.83a3 3 0 0 1-3.2-2.94A3 3 0 0 0 7 7V5a3 3 0 0 0-3-3z"/></svg> <span class="forks-count">-</span></span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Chitranii/PRODIGY_WD_02.git" target="_blank" rel="noopener" class="project-link-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        Code
+                    </a>
+                    <a href="https://chitrani-stopwatch.netlify.app/" target="_blank" rel="noopener" class="project-link-btn live-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        Live
+                    </a>
+                </div>
             </div>
         </div>
 
-        <div class="card project-card">
+        <div class="card project-card" data-category="fullstack" data-repo="Chitranii/VerifyAI">
             <div class="project-top">
                 <h3>AI Document Verification App</h3>
                 <span class="project-tag">Full Stack</span>
             </div>
-            <p>Full-stack AI-powered document verification web application using Flask and OCR API for extracting and validating document information.</p>
-            <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Flask</span><span>SQLite</span><span>OCR API</span></div>
-            <div class="project-links">
-                <a href="https://github.com/Chitranii/VerifyAI.git" target="_blank" rel="noopener">Code</a>
-                <a href="https://verify-ai-lxgr.vercel.app/" target="_blank" rel="noopener">Live</a>
+            <p><strong>Problem:</strong> Manual document authentication is time-consuming and prone to fraud in digital onboarding flows.</p>
+            <p><strong>Role & Approach:</strong> Led a team of 5 interns at Vaizai Solutions. Architected frontend and integrated Python/Flask backend verification pipelines.</p>
+            <p><strong>Outcome:</strong> Delivered a secure document verification prototype with automated integrity checks.</p>
+            <div class="tech-stack"><span>Python</span><span>Flask</span><span>JavaScript</span><span>OCR API</span></div>
+            <div class="project-footer">
+                <div class="repo-stats">
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> <span class="stars-count">-</span></span>
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A5 5 0 0 0 10 14.7V17a3 3 0 1 0 4 0v-2.3a5 5 0 0 0 4.8-4.81A3 3 0 0 0 21 7V5a3 3 0 0 0-3-3 3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A3 3 0 0 1 14 12.83V7a3 3 0 0 0-6 0v5.83a3 3 0 0 1-3.2-2.94A3 3 0 0 0 7 7V5a3 3 0 0 0-3-3z"/></svg> <span class="forks-count">-</span></span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Chitranii/VerifyAI.git" target="_blank" rel="noopener" class="project-link-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        Code
+                    </a>
+                    <a href="https://verify-ai-lxgr.vercel.app/" target="_blank" rel="noopener" class="project-link-btn live-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        Live
+                    </a>
+                </div>
             </div>
         </div>
 
-        <div class="card project-card">
+        <div class="card project-card" data-category="frontend" data-repo="Chitranii/To-Do-App">
             <div class="project-top">
                 <h3>To-Do App</h3>
-                <span class="project-tag">Productivity</span>
+                <span class="project-tag">Frontend</span>
             </div>
-            <p>Task management web application where users can dynamically add, complete, and delete tasks.</p>
+            <p><strong>Problem:</strong> Need for a quick, efficient way to manage daily tasks without complex project management overhead.</p>
+            <p><strong>Role & Approach:</strong> Designed and developed a lightweight task management interface, prioritizing state persistence and clean user interaction.</p>
+            <p><strong>Outcome:</strong> Delivered a functional, responsive application enabling users to dynamically manage daily task lists.</p>
             <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <div class="project-links">
-                <a href="https://github.com/Chitranii/To-Do-App.git" target="_blank" rel="noopener">Code</a>
-                <a href="https://chitrani-todo-app.netlify.app/" target="_blank" rel="noopener">Live</a>
+            <div class="project-footer">
+                <div class="repo-stats">
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> <span class="stars-count">-</span></span>
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A5 5 0 0 0 10 14.7V17a3 3 0 1 0 4 0v-2.3a5 5 0 0 0 4.8-4.81A3 3 0 0 0 21 7V5a3 3 0 0 0-3-3 3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A3 3 0 0 1 14 12.83V7a3 3 0 0 0-6 0v5.83a3 3 0 0 1-3.2-2.94A3 3 0 0 0 7 7V5a3 3 0 0 0-3-3z"/></svg> <span class="forks-count">-</span></span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Chitranii/To-Do-App.git" target="_blank" rel="noopener" class="project-link-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        Code
+                    </a>
+                    <a href="https://chitrani-todo-app.netlify.app/" target="_blank" rel="noopener" class="project-link-btn live-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        Live
+                    </a>
+                </div>
             </div>
         </div>
 
-        <div class="card project-card">
+        <div class="card project-card" data-category="utility" data-repo="Chitranii/PDF-Merger">
             <div class="project-top">
                 <h3>PDF Merger</h3>
                 <span class="project-tag">Utility</span>
             </div>
-            <p>A simple web application that allows users to merge multiple PDF files into a single PDF file.</p>
+            <p><strong>Problem:</strong> Need to easily merge multiple PDF documents without using heavy, paid software tools.</p>
+            <p><strong>Role & Approach:</strong> Designed a streamlined, browser-based utility that processes and combines documents securely on the client side.</p>
+            <p><strong>Outcome:</strong> Provided a fast, accessible PDF merging tool that enhances document management workflow.</p>
             <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <div class="project-links">
-                <a href="https://github.com/Chitranii/PDF-Merger.git" target="_blank" rel="noopener">Code</a>
-                <a href="https://pdf-mergeer.netlify.app/" target="_blank" rel="noopener">Live</a>
+            <div class="project-footer">
+                <div class="repo-stats">
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> <span class="stars-count">-</span></span>
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A5 5 0 0 0 10 14.7V17a3 3 0 1 0 4 0v-2.3a5 5 0 0 0 4.8-4.81A3 3 0 0 0 21 7V5a3 3 0 0 0-3-3 3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A3 3 0 0 1 14 12.83V7a3 3 0 0 0-6 0v5.83a3 3 0 0 1-3.2-2.94A3 3 0 0 0 7 7V5a3 3 0 0 0-3-3z"/></svg> <span class="forks-count">-</span></span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Chitranii/PDF-Merger.git" target="_blank" rel="noopener" class="project-link-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        Code
+                    </a>
+                    <a href="https://pdf-mergeer.netlify.app/" target="_blank" rel="noopener" class="project-link-btn live-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        Live
+                    </a>
+                </div>
             </div>
         </div>
 
-        <div class="card project-card">
+        <div class="card project-card" data-category="utility" data-repo="Chitranii/File-Renamer">
             <div class="project-top">
                 <h3>File Renamer</h3>
                 <span class="project-tag">Utility</span>
             </div>
-            <p>A simple web application that allows users to rename multiple files at once.</p>
+            <p><strong>Problem:</strong> Need to efficiently batch-rename large numbers of files to maintain organized directories.</p>
+            <p><strong>Role & Approach:</strong> Created a browser-based utility allowing users to apply custom naming patterns to files instantly.</p>
+            <p><strong>Outcome:</strong> Delivered a helpful tool that saves time for developers and general users managing large datasets.</p>
             <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <div class="project-links">
-                <a href="https://github.com/Chitranii/File-Renamer.git" target="_blank" rel="noopener">Code</a>
-                <a href="https://filerenamerr.netlify.app/" target="_blank" rel="noopener">Live</a>
+            <div class="project-footer">
+                <div class="repo-stats">
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> <span class="stars-count">-</span></span>
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A5 5 0 0 0 10 14.7V17a3 3 0 1 0 4 0v-2.3a5 5 0 0 0 4.8-4.81A3 3 0 0 0 21 7V5a3 3 0 0 0-3-3 3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A3 3 0 0 1 14 12.83V7a3 3 0 0 0-6 0v5.83a3 3 0 0 1-3.2-2.94A3 3 0 0 0 7 7V5a3 3 0 0 0-3-3z"/></svg> <span class="forks-count">-</span></span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Chitranii/File-Renamer.git" target="_blank" rel="noopener" class="project-link-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        Code
+                    </a>
+                    <a href="https://filerenamerr.netlify.app/" target="_blank" rel="noopener" class="project-link-btn live-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        Live
+                    </a>
+                </div>
             </div>
         </div>
 
-        <div class="card project-card">
+        <div class="card project-card" data-category="utility" data-repo="Chitranii/CodeAlpha_Hangman">
             <div class="project-top">
                 <h3>Hangman Game</h3>
-                <span class="project-tag">Game</span>
+                <span class="project-tag">Utility</span>
             </div>
-            <p>A simple web-based Hangman game where users can guess letters to reveal a hidden word.</p>
+            <p><strong>Problem:</strong> Need for a classic, interactive browser game to aid in learning programming logic and DOM manipulation.</p>
+            <p><strong>Role & Approach:</strong> Designed state management and conditional logic to track letter guesses and display game progress.</p>
+            <p><strong>Outcome:</strong> Delivered a fully functional, responsive Hangman game that demonstrates strong foundational JavaScript skills.</p>
             <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <div class="project-links">
-                <a href="https://github.com/Chitranii/CodeAlpha_Hangman.git" target="_blank" rel="noopener">Code</a>
-                <a href="https://hangman-gamee.netlify.app/" target="_blank" rel="noopener">Live</a>
+            <div class="project-footer">
+                <div class="repo-stats">
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> <span class="stars-count">-</span></span>
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A5 5 0 0 0 10 14.7V17a3 3 0 1 0 4 0v-2.3a5 5 0 0 0 4.8-4.81A3 3 0 0 0 21 7V5a3 3 0 0 0-3-3 3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A3 3 0 0 1 14 12.83V7a3 3 0 0 0-6 0v5.83a3 3 0 0 1-3.2-2.94A3 3 0 0 0 7 7V5a3 3 0 0 0-3-3z"/></svg> <span class="forks-count">-</span></span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Chitranii/CodeAlpha_Hangman.git" target="_blank" rel="noopener" class="project-link-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        Code
+                    </a>
+                    <a href="https://hangman-gamee.netlify.app/" target="_blank" rel="noopener" class="project-link-btn live-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        Live
+                    </a>
+                </div>
             </div>
         </div>
 
-        <div class="card project-card">
+        <div class="card project-card" data-category="fullstack" data-repo="Chitranii/CodeAlpha_BasicChatbot">
             <div class="project-top">
                 <h3>Chatbot</h3>
                 <span class="project-tag">AI</span>
             </div>
             <p>A simple web-based chatbot application that responds to user input with predefined responses.</p>
             <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <div class="project-links">
-                <a href="https://github.com/Chitranii/CodeAlpha_BasicChatbot.git" target="_blank" rel="noopener">Code</a>
-                <a href="https://chatbottt.netlify.app/" target="_blank" rel="noopener">Live</a>
+            <div class="project-footer">
+                <div class="repo-stats">
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> <span class="stars-count">-</span></span>
+                    <span class="stat-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A5 5 0 0 0 10 14.7V17a3 3 0 1 0 4 0v-2.3a5 5 0 0 0 4.8-4.81A3 3 0 0 0 21 7V5a3 3 0 0 0-3-3 3 3 0 0 0-3 3v2a3 3 0 0 0 2.2 2.89A3 3 0 0 1 14 12.83V7a3 3 0 0 0-6 0v5.83a3 3 0 0 1-3.2-2.94A3 3 0 0 0 7 7V5a3 3 0 0 0-3-3z"/></svg> <span class="forks-count">-</span></span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Chitranii/CodeAlpha_BasicChatbot.git" target="_blank" rel="noopener" class="project-link-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        Code
+                    </a>
+                    <a href="https://chatbottt.netlify.app/" target="_blank" rel="noopener" class="project-link-btn live-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        Live
+                    </a>
+                </div>
             </div>
         </div>
 
@@ -399,15 +510,35 @@
 <section id="contact" class="section" data-aos="fade-up">
     <h1 class="section-title">Contact Me</h1>
     <div class="card contact-card">
-        <form action="https://formsubmit.co/chitranideshpande@gmail.com" method="POST">
-            <input type="text" name="name" placeholder="Your Name" required>
-            <input type="email" name="email" placeholder="Your Email" required>
-            <textarea name="message" placeholder="Your Message" required></textarea>
+        <form id="contact-form" action="https://formsubmit.co/chitranideshpande@gmail.com" method="POST">
+            <div class="form-group">
+                <input type="text" name="name" id="name" required autocomplete="name">
+                <label for="name">Your Name</label>
+            </div>
+            <div class="form-group">
+                <input type="email" name="email" id="email" required autocomplete="email">
+                <label for="email">Your Email</label>
+            </div>
+            <div class="form-group">
+                <textarea name="message" id="message" required></textarea>
+                <label for="message">Your Message</label>
+            </div>
             <input type="hidden" name="_captcha" value="false">
-            <button type="submit" class="btn">Send Message</button>
+            <input type="hidden" name="_next" value="#contact">
+            <button type="submit" class="btn">
+                <span class="btn-text">Send Message</span>
+                <span class="btn-loader" style="display: none;">
+                    <svg class="spinner" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle class="path" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </span>
+            </button>
         </form>
     </div>
 </section>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
 </main>
 
