@@ -2,7 +2,7 @@
 
 A modern, fully responsive personal portfolio website built with pure HTML, CSS, and JavaScript.
 
-🔗 **Live Site:** [chitrani-portfolio.netlify.app](https://chitrani-portfolio.netlify.app) *(update with your actual URL)*
+🔗 **Live Site:** [chitrani-portfolio.netlify.app](https://chitrani-portfolio.netlify.app) 
 
 ---
 
